@@ -15,9 +15,10 @@ jobs:
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
           npx cap init "小猫接鱼" "com.custom.kittycatch" --web-dir www
           npx cap add ios
+          cd ios/App && pod install
       - name: Build Unsigned IPA
         run: |
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO archive -archivePath build/App.xcarchive
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO archive -archivePath build/App.xcarchive
           mkdir -p Payload
           cp -r build/App.xcarchive/Products/Applications/App.app Payload/
           zip -r KittyCatch.ipa Payload
