@@ -5,11 +5,15 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare Web Assets
+        run: |
+          mkdir -p www
+          cp index.html www/
       - name: Setup Node & Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/ios
-          npx cap init "小猫接鱼" "com.custom.kittycatch" --web-dir .
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
+          npx cap init "小猫接鱼" "com.custom.kittycatch" --web-dir www
           npx cap add ios
       - name: Build Unsigned IPA
         run: |
